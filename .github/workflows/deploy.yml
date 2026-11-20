@@ -45,13 +45,13 @@ jobs:
             echo "BASE_URL=https://${REPO}" >> $GITHUB_ENV
             echo "BASE_PATH=/" >> $GITHUB_ENV
             echo "PUBLIC_BASE_URL=https://${REPO}" >> $GITHUB_ENV
-            echo "PUBLIC_SOURCE_URL=${{ vars.PUBLIC_SOURCE_URL || 'https://gxhoudsfjpdlvthvbgwm.supabase.co/storage/v1/object/sign/Storage/ufba.json?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9hNjdjYmYyYi0zNDU3LTQ0OGItODg3ZS1hOTViYWM1ZDA1NDMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJTdG9yYWdlL3VmYmEuanNvbiIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODc1MzA5MTAsImV4cCI6MTc4ODEzNTcxMH0.jXibmNaYx2MRJSwYU8CPO2r84kXb60_qMTaLKm7vtxs' }}" >> $GITHUB_ENV
+            echo "PUBLIC_SOURCE_URL=${{ vars.PUBLIC_SOURCE_URL }}" >> $GITHUB_ENV
           else
             # Project pages under <owner>.github.io/<repo>
             echo "BASE_URL=https://${OWNER}.github.io/${REPO}" >> $GITHUB_ENV
             echo "BASE_PATH=/${REPO}/" >> $GITHUB_ENV
             echo "PUBLIC_BASE_URL=https://${OWNER}.github.io/${REPO}" >> $GITHUB_ENV
-            echo "PUBLIC_SOURCE_URL=${{ vars.PUBLIC_SOURCE_URL || 'https://gxhoudsfjpdlvthvbgwm.supabase.co/storage/v1/object/sign/Storage/ufba.json?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9hNjdjYmYyYi0zNDU3LTQ0OGItODg3ZS1hOTViYWM1ZDA1NDMiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJTdG9yYWdlL3VmYmEuanNvbiIsInNjb3BlIjoiZG93bmxvYWQiLCJpYXQiOjE3ODc1MzA5MTAsImV4cCI6MTc4ODEzNTcxMH0.jXibmNaYx2MRJSwYU8CPO2r84kXb60_qMTaLKm7vtxs' }}" >> $GITHUB_ENV
+            echo "PUBLIC_SOURCE_URL=${{ vars.PUBLIC_SOURCE_URL }}" >> $GITHUB_ENV
           fi
 
       - name: Install dependencies
