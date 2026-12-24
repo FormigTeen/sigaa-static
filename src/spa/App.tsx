@@ -3,7 +3,7 @@ import { Github, Terminal } from "lucide-react"
 import {getProjectUrl} from "../utils/config.ts";
 
 export default function App() {
-  // CTA only – no playground state
+  const basePath = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -33,9 +33,14 @@ export default function App() {
           <p className="text-muted-foreground mb-6">
             Você pode pedir “Consulte a disciplina MATA47 e liste as turmas disponíveis.”
           </p>
-          <Button asChild variant="outline">
-            <a href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}openapi.json`}>Abrir especificação OpenAPI</a>
-          </Button>
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button asChild variant="outline">
+              <a href={`${basePath}openapi.json`}>Abrir especificação OpenAPI</a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href={`${basePath}SKILL.md`} download="SKILL.md">Baixar SKILL.md</a>
+            </Button>
+          </div>
         </div>
       </section>
 
