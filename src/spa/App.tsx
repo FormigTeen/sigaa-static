@@ -24,6 +24,21 @@ export default function App() {
         </div>
       </section>
 
+      <section className="py-16 px-4">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-3xl font-bold font-mono mb-6 terminal-prompt">Como usar com um agente</h2>
+          <p className="text-muted-foreground mb-4">
+            Importe a especificação em um agente que aceite ferramentas OpenAPI. As consultas são públicas e dispensam credenciais.
+          </p>
+          <p className="text-muted-foreground mb-6">
+            Você pode pedir “Consulte a disciplina MATA47 e liste as turmas disponíveis.”
+          </p>
+          <Button asChild variant="outline">
+            <a href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}openapi.json`}>Abrir especificação OpenAPI</a>
+          </Button>
+        </div>
+      </section>
+
       {/* Collaboration */}
       <section className="py-20 px-4">
         <div className="max-w-2xl mx-auto text-center">

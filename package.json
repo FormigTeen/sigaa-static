@@ -9,17 +9,19 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@asteasolutions/zod-to-openapi": "^8",
     "@astrojs/react": "^4.3.1",
     "@radix-ui/react-select": "^2.2.6",
     "@radix-ui/react-slot": "^1.2.3",
-    "axios": "^1.7.7",
     "astro": "^5.13.8",
+    "axios": "^1.7.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.544.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "tailwind-merge": "^3.3.1"
+    "tailwind-merge": "^3.3.1",
+    "zod": "^4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.13",

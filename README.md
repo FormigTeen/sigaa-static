@@ -12,13 +12,22 @@ API estática do SIGAA da UFBA com interface simples, construída em Astro + Rea
 
 - `GET /api/v1/index.json`: links dos demais endpoints.
 - `GET /api/v1/courses.json`: lista de cursos (componentes curriculares) com URLs úteis.
-- `GET /api/v1/course/[code].json`: detalhes de um curso pelo código.
+- `GET /api/v1/course/{id_ref}.json`: detalhes de uma disciplina pelo ID interno.
+- `GET /api/v1/course/code/{code}.json`: detalhes de uma disciplina pelo código, como `MATA47`.
 - `GET /api/v1/course/[code]/sections.json`: turmas (seções) de um curso pelo código.
 - `GET /api/v1/programs.json`: lista de programas (grades/estruturas).
-- `GET /api/v1/program/[code].json`: detalhes de um programa pelo código.
+- `GET /api/v1/program/{id_ref}.json`: detalhes de uma estrutura curricular pelo ID interno.
 - `GET /api/v1/sections.json`: todas as turmas (seções) disponíveis.
 
 Obs.: os caminhos reais podem incluir um prefixo se `BASE_URL`/`PUBLIC_BASE_URL` apontarem para um subcaminho (ex.: GitHub Pages em `/<owner>/<repo>`).
+
+## Como usar com um agente
+
+1. Importe a [especificação OpenAPI](https://formigteen.github.io/sigaa-static/openapi.json) em um agente ou cliente que aceite ferramentas OpenAPI. Se a ferramenta pedir um arquivo, baixe o JSON e envie-o.
+2. Peça, por exemplo, “Consulte a disciplina MATA47 e liste as turmas disponíveis.” O agente pode usar `getCourseByCode` e `listCourseSections` para responder.
+3. As operações são públicas e de leitura. Deixe a autenticação da ferramenta desativada.
+
+O Astro gera o documento OpenAPI 3.1 durante o build a partir dos schemas Zod e das operações declaradas. Para um cliente que pede uma URL MCP, use um servidor MCP que consulte estes endpoints.
 
 ## Requisitos
 
