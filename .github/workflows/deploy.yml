@@ -58,6 +58,19 @@ jobs:
         run: |
           yarn install --frozen-lockfile || yarn install
 
+      - name: Download SIGAA source from Kestra
+        env:
+          KESTRA_BASIC_AUTH: ${{ secrets.KESTRA_BASIC_AUTH }}
+          KESTRA_SOURCE_URL: ${{ vars.KESTRA_SOURCE_URL }}
+        run: |
+          : "${KESTRA_BASIC_AUTH:?Configure the KESTRA_BASIC_AUTH secret}"
+          : "${KESTRA_SOURCE_URL:?Configure the KESTRA_SOURCE_URL variable}"
+          source_file="$RUNNER_TEMP/ufba.json"
+          curl --fail --silent --show-error --max-time 120 \
+            --user "$KESTRA_BASIC_AUTH" --output "$source_file" "$KESTRA_SOURCE_URL"
+          jq -e 'all(.programs, .courses, .sections; type == "object" and length > 0)' "$source_file" >/dev/null
+          echo "SIGAA_SOURCE_FILE=$source_file" >> "$GITHUB_ENV"
+
       - name: Build
         run: yarn build
 

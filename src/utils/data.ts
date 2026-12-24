@@ -1,3 +1,4 @@
+import {readFile} from "node:fs/promises";
 import {getSourceUrl} from "./config.ts";
 import axios from "axios";
 
@@ -26,9 +27,11 @@ export type DataSource = {
     sections: Record<string, ExtendedSection>
 }
 
-const getData = () => axios.get<DataSource>(getSourceUrl(), { validateStatus: () => true })
+const sourceFile = process.env.SIGAA_SOURCE_FILE;
 
-export const dataSource = getData().then(aResponse => aResponse.data)
+export const dataSource: Promise<DataSource> = sourceFile
+    ? readFile(sourceFile, "utf8").then(contents => JSON.parse(contents) as DataSource)
+    : axios.get<DataSource>(getSourceUrl()).then(response => response.data);
 
 export const getPrograms = () => dataSource.then(aResponse => Object.values(aResponse['programs'] ?? {})).catch(() => [])
 export const getCourses = () => dataSource.then(aResponse => Object.values(aResponse['courses'] ?? {})).catch(() => [])
