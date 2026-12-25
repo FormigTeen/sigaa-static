@@ -22,7 +22,7 @@ export type ExtendedSection = {
 }
 
 export type DataSource = {
-    metadata?: { last_execution_at: string | null }
+    metadata?: { last_execution_at: string | null; semester?: string | null }
     programs: Record<string, ExtendedProgram>
     courses: Record<string, ExtendedCourse>
     sections: Record<string, ExtendedSection>

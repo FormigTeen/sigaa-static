@@ -21,6 +21,18 @@ jq -r '.paths | to_entries[] | select(.value.get) |
 
 Confira `parameters` da operação escolhida para saber quais valores são obrigatórios e o significado de cada um. Use `servers[0].url` como base, incluindo o prefixo `/sigaa-static`. Codifique valores de caminho com `jq -rn --arg value "$valor" '$value | @uri'`. Se o OpenAPI estiver indisponível, informe isso. Para descobrir as listas publicadas, consulte `https://formigteen.github.io/sigaa-static/api/v1/index.json`.
 
+## Confira o semestre e a data da base
+
+Consulte a operação `getMetadata` do OpenAPI antes de responder sobre oferta, horários ou vagas.
+
+```sh
+base=$(jq -er '.servers[0].url' "$spec")
+curl -fsSL --max-time 30 "${base%/}/api/v1/metadata.json" |
+  jq '{semester, last_execution_at}'
+```
+
+A API publica **um semestre por vez**. Use `semester` para confirmar se a base cobre o período pedido. Se for outro, informe qual semestre está disponível. `last_execution_at` indica quando a base foi montada, no horário de Salvador (UTC−03:00), e ajuda a avaliar a atualidade de horários e vagas. Se o campo estiver vazio em uma base antiga, informe que a data está indisponível. Se `semester` estiver vazio, confira `term` nas turmas retornadas.
+
 ## Escolha a menor consulta
 
 - Para um código como `MATA47`, consulte `/api/v1/course/code/{code}.json`. Para o identificador interno da disciplina, use `/api/v1/course/{id_ref}.json`.
@@ -29,23 +41,21 @@ Confira `parameters` da operação escolhida para saber quais valores são obrig
 - Os detalhes de disciplinas podem trazer pré-requisitos, correquisitos e equivalências em listas aninhadas. Preserve os grupos ao apresentá-los e use a estrutura curricular para conferir o contexto daquele curso.
 - Se receber HTTP 404, confira a rota e o tipo de identificador. Uma lista vazia significa que o recorte consultado não tem registros na base publicada.
 
-Exemplo de consulta de turmas para um período específico:
+Exemplo de consulta de turmas do semestre publicado:
 
 ```sh
 base=$(jq -er '.servers[0].url' "$spec")
 codigo='MATA47'
-periodo='2026.2'
 segmento=$(jq -rn --arg codigo "$codigo" '$codigo | @uri')
 turmas=$(mktemp)
 curl -fsSL --max-time 30   "${base%/}/api/v1/course/$segmento/sections.json" -o "$turmas"
-jq --arg periodo "$periodo" '
-  [.[] | select(.term == $periodo) |
-   {id_ref, section_code, term, teachers, time_codes, location_table,
-    seats_accepted, seats_count, spots_reserved}]
+jq '
+  [.[] | {id_ref, section_code, term, teachers, time_codes, location_table,
+    seats_requested, seats_rerequested, seats_accepted, seats_count, spots_reserved}]
 ' "$turmas"
 ```
 
-Mostre o código e o nome da disciplina, o período e, por turma, `section_code` quando disponível, recorrendo a `id_ref` como identificador interno. Inclua docentes, local e horários quando publicados. Dê preferência ao período pedido. Quando ele estiver ausente, informe os períodos encontrados ou indique explicitamente o período selecionado.
+Mostre o código e o nome da disciplina, o período e, por turma, `section_code` quando disponível, recorrendo a `id_ref` como identificador interno. Inclua docentes, local e horários quando publicados. Use o semestre informado no metadata. Quando `term` estiver presente, confirme que a turma corresponde a esse semestre.
 
 ## Interprete os horários
 
@@ -67,6 +77,14 @@ Cada código de `time_codes` combina dias, turnos e posições de 55 minutos. Um
 - Se a capacidade for zero ou estiver ausente, informe **vagas não informadas**. Se houver capacidade positiva e `seats_accepted` estiver ausente, mostre só a capacidade.
 - `spots_reserved` descreve reservas por programa. Mostre-as separadamente e só associe ao usuário se souber qual é a estrutura curricular dele. `seats_requested` e `seats_rerequested` são contagens de pedidos, não de pessoas aceitas.
 
+## Interprete as três etapas da matrícula
+
+1. **Matrícula Web.** Estudantes solicitam componentes curriculares. Após a etapa, `seats_requested` registra as solicitações. Depois do processamento, `seats_accepted` registra os aceites publicados.
+2. **Rematrícula Web.** Estudantes podem incluir ou excluir componentes. Após a etapa, `seats_rerequested` registra os pedidos da rematrícula. Compare com `seats_requested` para descrever a diferença no volume de pedidos entre as duas etapas. Os totais não identificam estudantes nem medem quantas pessoas entraram ou saíram. Depois do processamento, `seats_accepted` pode mudar.
+3. **Matrícula extraordinária.** As vagas remanescentes são ocupadas de imediato e `seats_accepted` pode mudar durante a etapa. Como a API é atualizada periodicamente, durante e após essa fase apresente o número como o retrato da última coleta indicada por `last_execution_at`.
+
+Para identificar a etapa e os dias de processamento, abra a [página oficial do calendário acadêmico da SUPAC](https://supac.ufba.br/calendario-academico), encontre o PDF do semestre de `metadata.semester` e baixe esse PDF com `curl -fL` usando o endereço do documento vinculado na página. Confira as datas no PDF, inclusive eventuais retificações e calendários distintos por campus ou modalidade. Para interpretar a contagem, compare as datas da etapa com `last_execution_at`. Campos zerados podem refletir dados ainda não publicados. Quando o usuário quiser acompanhar prazos, inclua o link oficial na resposta.
+
 ## Informe a origem dos dados
 
-Responda com o período `term` e a URL consultada. Apresente horários, salas e vagas como dados da **base estática publicada**. Pedidos de vaga em tempo real, status de matrícula individual, notas ou histórico exigem outra fonte.
+Responda com o semestre, o horário da última execução quando disponível e a URL consultada. Apresente horários, salas e vagas como dados da **base estática publicada**. Pedidos de vaga em tempo real, status de matrícula individual, notas ou histórico exigem outra fonte.

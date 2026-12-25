@@ -59,13 +59,18 @@ const section = registry.register('Section', z.looseObject({
   location_table: z.string().optional(),
   seats_count: z.number().optional(),
   seats_accepted: z.number().optional(),
+  seats_requested: z.number().optional(),
+  seats_rerequested: z.number().optional(),
 }))
 
 const endpoints = [
   { path: '/api/v1/index.json', id: 'getApiIndex', summary: 'Consultar o índice da API',
     schema: z.object({ programs_url: link, courses_url: link, sections_url: link, metadata_url: link }) },
   { path: '/api/v1/metadata.json', id: 'getMetadata', summary: 'Consultar quando a base foi gerada pelo extrator',
-    schema: z.object({ last_execution_at: z.iso.datetime({ offset: true }).nullable() }) },
+    schema: z.object({
+      last_execution_at: z.iso.datetime({ offset: true }).nullable(),
+      semester: z.string().describe("Semestre da base publicada, como 2026.2").nullable(),
+    }) },
   { path: '/api/v1/courses.json', id: 'listCourses', summary: 'Listar disciplinas',
     schema: z.array(courseSummary) },
   { path: '/api/v1/course/{id_ref}.json', id: 'getCourseById', summary: 'Consultar disciplina pelo ID interno',
