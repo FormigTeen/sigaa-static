@@ -63,11 +63,10 @@ Cada código de `time_codes` combina dias, turnos e posições de 55 minutos. Um
 
 ## Interprete ocupação e reservas
 
-- `seats_count` é a capacidade publicada e `seats_accepted` é o número divulgado de aceitos. Com ambos disponíveis e capacidade positiva, calcule `livres = max(0, seats_count - seats_accepted)` e `ocupação = 100 × seats_accepted / seats_count`. Mostre os números junto do status, por exemplo **44 de 50 preenchidas · 6 livres · 88%**.
-- Capacidade zero ou ausente significa **vagas não informadas**. Se a capacidade for positiva, mas a ocupação estiver ausente, mostre só a capacidade. Quando todas as turmas retornarem zero aceitos, trate isso como possível ocupação ainda não publicada e evite prometer que todas as vagas estão livres. Esse é o critério de apresentação usado pelo Cadê Sistema.
-- No planejador atual, **lotada** significa capacidade positiva e zero livres, **poucas vagas** significa de 1 a 10 livres, e **vagas disponíveis** significa mais de 10 livres. O selo histórico introduzido em `9ff2ea7` usava ocupação de 75% ou mais para **poucas vagas**. Use o limite atual ao reproduzir o planejador. O commit `7498212` corrigiu o caso de capacidade zero.
+- `seats_count` é a capacidade publicada e `seats_accepted` é o número divulgado de aceitos. Com ambos disponíveis e capacidade positiva, calcule `livres = max(0, seats_count - seats_accepted)` e `ocupação = 100 × seats_accepted / seats_count`. Apresente os valores, por exemplo **44 de 50 preenchidas · 6 livres · 88%**.
+- Se a capacidade for zero ou estiver ausente, informe **vagas não informadas**. Se houver capacidade positiva e `seats_accepted` estiver ausente, mostre só a capacidade.
 - `spots_reserved` descreve reservas por programa. Mostre-as separadamente e só associe ao usuário se souber qual é a estrutura curricular dele. `seats_requested` e `seats_rerequested` são contagens de pedidos, não de pessoas aceitas.
 
 ## Informe a origem dos dados
 
-Responda com o período `term` e a URL consultada. Apresente horários, salas e vagas como dados da **base estática publicada**. O Cadê Sistema também usa outra API do SIGAA para ofertas ao vivo e funções autenticadas, com a estática como reserva ou complemento. Esta skill consulta somente o Static SIGAA. Pedidos de vaga em tempo real, status de matrícula individual, notas ou histórico exigem outra fonte.
+Responda com o período `term` e a URL consultada. Apresente horários, salas e vagas como dados da **base estática publicada**. Pedidos de vaga em tempo real, status de matrícula individual, notas ou histórico exigem outra fonte.

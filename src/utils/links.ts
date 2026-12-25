@@ -37,6 +37,10 @@ export const getSectionsUrl = () => [
     getProjectUrl(), 'api/v1/sections.json'
 ].join('/')
 
+export const getMetadataUrl = () => [
+    getProjectUrl(), 'api/v1/metadata.json'
+].join('/')
+
 export const addProgramLinks = <T extends HasRef>(item: T) => ({
     ...item,
     detail_url: getProgramDetailUrl(item),

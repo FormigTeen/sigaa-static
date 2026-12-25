@@ -11,6 +11,7 @@ API estática do SIGAA da UFBA com interface simples, construída em Astro + Rea
 ## Endpoints (API v1)
 
 - `GET /api/v1/index.json`: links dos demais endpoints.
+- `GET /api/v1/metadata.json`: horário em que o extrator montou a base publicada, em `last_execution_at` (ISO 8601 com UTC−03:00). Bases antigas sem esse registro retornam `null`.
 - `GET /api/v1/courses.json`: lista de cursos (componentes curriculares) com URLs úteis.
 - `GET /api/v1/course/{id_ref}.json`: detalhes de uma disciplina pelo ID interno.
 - `GET /api/v1/course/code/{code}.json`: detalhes de uma disciplina pelo código, como `MATA47`.

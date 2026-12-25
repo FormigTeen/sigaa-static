@@ -63,7 +63,9 @@ const section = registry.register('Section', z.looseObject({
 
 const endpoints = [
   { path: '/api/v1/index.json', id: 'getApiIndex', summary: 'Consultar o índice da API',
-    schema: z.object({ programs_url: link, courses_url: link, sections_url: link }) },
+    schema: z.object({ programs_url: link, courses_url: link, sections_url: link, metadata_url: link }) },
+  { path: '/api/v1/metadata.json', id: 'getMetadata', summary: 'Consultar quando a base foi gerada pelo extrator',
+    schema: z.object({ last_execution_at: z.iso.datetime({ offset: true }).nullable() }) },
   { path: '/api/v1/courses.json', id: 'listCourses', summary: 'Listar disciplinas',
     schema: z.array(courseSummary) },
   { path: '/api/v1/course/{id_ref}.json', id: 'getCourseById', summary: 'Consultar disciplina pelo ID interno',

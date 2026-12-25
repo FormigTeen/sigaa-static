@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro'
-import { getProgramsUrl, getCoursesUrl } from '../../../utils/links.ts'
+import { getProgramsUrl, getCoursesUrl, getMetadataUrl } from '../../../utils/links.ts'
 import { getSectionsUrl } from '../../../utils/links.ts'
 
 export const prerender = true
@@ -9,6 +9,7 @@ export const GET: APIRoute = async () => {
     programs_url: getProgramsUrl(),
     courses_url: getCoursesUrl(),
     sections_url: getSectionsUrl(),
+    metadata_url: getMetadataUrl(),
   }
 
   return new Response(JSON.stringify(payload), {
